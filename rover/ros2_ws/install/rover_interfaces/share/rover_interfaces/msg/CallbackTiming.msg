@@ -1,0 +1,5 @@
+uint32 imu_max_us
+uint32 control_max_us
+uint32 encoder_max_us
+uint32 wheel_state_max_us
+uint32 spin_max_us

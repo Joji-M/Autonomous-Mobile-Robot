@@ -1,0 +1,39 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from rover_interfaces/msg/WheelControlState.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module rover_interfaces {
+  module msg {
+    typedef float float__4[4];
+    typedef int16 int16__4[4];
+    @verbatim (language="comment", text=
+      "WheelControlState.msg" "\n"
+      "" "\n"
+      "Wheel order:" "\n"
+      "[0] Front Left" "\n"
+      "[1] Front Right" "\n"
+      "[2] Back Left" "\n"
+      "[3] Back Right")
+    struct WheelControlState {
+      builtin_interfaces::msg::Time stamp;
+
+      @verbatim (language="comment", text=
+        "rad/s")
+      float__4 target_velocity;
+
+      @verbatim (language="comment", text=
+        "rad/s")
+      float__4 measured_velocity;
+
+      @verbatim (language="comment", text=
+        "rad/s")
+      float__4 velocity_error;
+
+      @verbatim (language="comment", text=
+        "-255 to 255")
+      int16__4 pwm;
+    };
+  };
+};

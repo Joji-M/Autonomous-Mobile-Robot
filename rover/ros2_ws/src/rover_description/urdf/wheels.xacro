@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- These could alternatively be defined in the main rover file -->
+    <xacro:property name="wheel_radius" value="0.0425"/>
+    <xacro:property name="wheel_width" value="0.033"/>
+    <xacro:property name="wheel_mass" value="0.35"/>
+
+    <!-- Reusable wheel macro -->
+    <xacro:macro
+        name="rover_wheel"
+        params="wheel_name x_position y_position">
+
+        <link name="${wheel_name}_wheel_link">
+
+            <visual>
+                <!-- Cylinder's default axis is Z; rotate it onto Y -->
+                <origin xyz="0 0 0" rpy="${pi / 2.0} 0 0"/>
+
+                <geometry>
+                    <cylinder
+                        radius="${wheel_radius}"
+                        length="${wheel_width}"/>
+                </geometry>
+                <material name="blue"/>
+            </visual>
+
+            <collision>
+                <origin xyz="0 0 0" rpy="${pi / 2.0} 0 0"/>
+
+                <geometry>
+                    <cylinder
+                        radius="${wheel_radius}"
+                        length="${wheel_width}"/>
+                </geometry>
+            </collision>
+
+            <!-- This macro creates the complete inertial element -->
+            <xacro:cylinder_inertia
+                mass="${wheel_mass}"
+                radius="${wheel_radius}"
+                length="${wheel_width}"/>
+
+        </link>
+
+        <joint
+            name="${wheel_name}_wheel_joint"
+            type="continuous">
+
+            <parent link="chassis_link"/>
+            <child link="${wheel_name}_wheel_link"/>
+
+            <origin
+                xyz="${x_position} ${y_position} -0.028"
+                rpy="0 0 0"/>
+
+            <!-- Wheel axle is parallel to the Y-axis -->
+            <axis xyz="0 1 0"/>
+
+        </joint>
+
+    </xacro:macro>
+
+
+    <!-- Create the four wheels -->
+
+    <xacro:rover_wheel
+        wheel_name="front_left"
+        x_position="0.1325"
+        y_position="0.1588"/>
+
+    <xacro:rover_wheel
+        wheel_name="front_right"
+        x_position="0.1325"
+        y_position="-0.1588"/>
+
+    <xacro:rover_wheel
+        wheel_name="back_left"
+        x_position="-0.1325"
+        y_position="0.1588"/>
+
+    <xacro:rover_wheel
+        wheel_name="back_right"
+        x_position="-0.1325"
+        y_position="-0.1588"/>
+
+</robot>

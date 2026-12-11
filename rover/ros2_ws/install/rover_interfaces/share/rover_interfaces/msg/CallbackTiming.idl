@@ -1,0 +1,20 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from rover_interfaces/msg/CallbackTiming.msg
+// generated code does not contain a copyright notice
+
+
+module rover_interfaces {
+  module msg {
+    struct CallbackTiming {
+      uint32 imu_max_us;
+
+      uint32 control_max_us;
+
+      uint32 encoder_max_us;
+
+      uint32 wheel_state_max_us;
+
+      uint32 spin_max_us;
+    };
+  };
+};

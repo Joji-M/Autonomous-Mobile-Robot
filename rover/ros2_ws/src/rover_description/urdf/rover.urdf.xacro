@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+
+
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rover">
+   
+    <link name="base_link"/>
+    <xacro:include filename="materials.xacro"/>
+    <xacro:include filename="inertias.xacro"/>
+    <xacro:include filename="chassis.xacro"/>
+    <xacro:include filename="battery.xacro"/>
+    <xacro:include filename="wheels.xacro"/>
+    <xacro:include filename="sensors.xacro"/>
+    <xacro:include filename="gazebo.xacro"/>
+
+
+</robot>

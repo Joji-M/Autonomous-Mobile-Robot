@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <link name="battery_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+
+            <geometry>
+                <box size="0.181 0.17 0.077"/>
+            </geometry>
+            <material name="green"/>
+        </visual>
+
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+
+            <geometry>
+                <box size="0.35 0.26 0.077"/>
+            </geometry>
+        </collision>
+        <xacro:box_inertia
+            mass="2.85"
+            x=".181"
+            y=".17"
+            z=".077"
+        />
+    </link>
+
+    <joint name="battery_joint" type="fixed">
+        <parent link="chassis_link"/>
+        <child link="battery_link"/>
+
+        <origin xyz="0 0 .0425" rpy="0 0 0"/>
+    </joint>
+</robot>
