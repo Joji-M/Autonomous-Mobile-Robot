@@ -1,5 +1,7 @@
 # Autonomous Mobile Robot
 
+I developed this project during my internship at GODOT and am sharing it publicly with permission.
+
 A four-wheel skid-steer robotics project connecting ESP32 motor and sensor firmware to ROS 2 odometry, sensor fusion, LiDAR mapping, and a Gazebo model. This repository includes the embedded implementation, seven ROS 2 packages, mechanical CAD, and recorded development experiments.
 
 The engineering focus is the path from a body-velocity command to individual wheel motion, and from encoder/IMU measurements back to a usable robot state estimate. **This is a development checkout, not a verified turnkey autonomy stack.** The controller has remaining implementation gaps, and the navigation package provides SLAM configuration rather than a complete Nav2 system.
